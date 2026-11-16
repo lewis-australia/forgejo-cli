@@ -218,7 +218,7 @@ async fn create_release(
             let opt = forgejo_api::structs::CreateTagOption {
                 message: None,
                 tag_name: tag.clone(),
-                target: branch,
+                target: branch.clone(),
             };
             api.repo_create_tag(repo.owner(), repo.name(), opt).await?;
             tag
@@ -249,7 +249,7 @@ async fn create_release(
         name: Some(name.clone()),
         prerelease: Some(prerelease),
         tag_name,
-        target_commitish: None,
+        target_commitish: branch,
     };
     let release = api
         .repo_create_release(repo.owner(), repo.name(), release_opt)
